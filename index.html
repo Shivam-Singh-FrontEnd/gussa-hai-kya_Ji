@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gussa Ho?</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffeef0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        /* Green Button for No */
+        #noBtn {
+            background-color: #2ecc71;
+            color: white;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+        }
+
+        /* Red Button for Yes */
+        #yesBtn {
+            background-color: #e74c3c;
+            color: white;
+            position: absolute; /* Isse button kahin bhi move ho sakega */
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="box">
+        <h1 id="text">Kya aap gussa ho? 😡</h1>
+        <div class="btn-group">
+            <button id="noBtn" onclick="maafiMilGayi()">No</button>
+            <button id="yesBtn" onmouseover="bhago()">Yes</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const box = document.getElementById('box');
+
+        // Yes button ko bhagane wala logic
+        function bhago() {
+            // Screen ki width aur height se thoda kam margin taaki button screen se bahar na jaye
+            const i = Math.floor(Math.random() * (window.innerWidth - 100));
+            const j = Math.floor(Math.random() * (window.innerHeight - 100));
+
+            yesBtn.style.left = i + "px";
+            yesBtn.style.top = j + "px";
+        }
+
+        // No click hone par agla page wala content
+        function maafiMilGayi() {
+            document.getElementById('box').innerHTML = `
+                <h1 style="color: #2ecc71;">To phir baat kar lo! 😊</h1>
+                <p style="font-size: 1.2rem; color: #555;">Chalo jaldi se gussa thanda karo aur message karo.</p>
+                <button onclick="location.reload()" style="background:#eee; color:#333; font-size:14px; margin-top:20px;">Wapas check karein?</button>
+            `;
+        }
+    </script>
+
+</body>
+</html>
